@@ -152,6 +152,21 @@
   "categoria_en": "Society",
   "descripcion_en": "When appearance becomes a measure of our worth, even looking in the mirror can turn into a comparison.",
   "alt_en": "A person looking in the mirror, reflecting on their appearance"
+},
+
+{
+  "id": 12,
+  "categoria": "EMOCIONES",
+  "titulo": "La belleza de la tristeza",
+  "descripcion": "No podemos forzar lo que sentimos. Quizás la paz llega cuando aceptamos que las emociones también son efímeras.",
+  "autor": "Juan Pablo Zamora Romero",
+  "imagen": "../assets/img/belleza-tristeza.jpg",
+  "alt": "Una escena tranquila que evoca emociones y recuerdos",
+  "enlace": "../articulos/la-belleza-de-la-tristeza.html",
+  "titulo_en": "The Beauty of Sadness",
+  "categoria_en": "Emotions",
+  "descripcion_en": "We cannot force what we feel. Maybe peace comes when we accept that emotions are fleeting, too.",
+  "alt_en": "A quiet scene that evokes emotions and memories"
 }
   
 ]

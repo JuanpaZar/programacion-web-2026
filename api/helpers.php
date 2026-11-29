@@ -1,3 +1,4 @@
+
 <?php
 
 function responder($datos, $codigo = 200) {
@@ -6,3 +7,9 @@ function responder($datos, $codigo = 200) {
     echo json_encode($datos, JSON_UNESCAPED_UNICODE);
     exit;
 }
+
+function leerJson(): array {
+    $datos = json_decode(file_get_contents('php://input'), true);
+    return is_array($datos) ? $datos : [];
+}
+

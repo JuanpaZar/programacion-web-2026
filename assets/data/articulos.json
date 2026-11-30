@@ -167,7 +167,20 @@
   "categoria_en": "Emotions",
   "descripcion_en": "We cannot force what we feel. Maybe peace comes when we accept that emotions are fleeting, too.",
   "alt_en": "A quiet scene that evokes emotions and memories"
-}
-  
+},
+  {
+    "id": 13,
+    "categoria": "SOCIEDAD",
+    "titulo": "Ahora todos tienen la respuesta",
+    "descripcion": "Cuando hasta sentirse mejor parece convertirse en otra obligación.",
+    "autor": "Juan Pablo Zamora Romero",
+"imagen": "../assets/img/obligacion-estar-bien.jpg",
+"alt": "Persona observando contenido motivacional en su teléfono",
+    "enlace": "../articulos/la-obligacion-de-estar-bien.html",
+    "titulo_en": "Now everyone knows what you need to do",
+    "categoria_en": "Society",
+    "descripcion_en": "When even feeling better starts to feel like another obligation.",
+    "alt_en": "Someone watching motivational content on their phone"
+  }
 ]
 

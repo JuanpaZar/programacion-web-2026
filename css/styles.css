@@ -769,10 +769,19 @@ body.tema-oscuro {
 }
 
 .articulos__tarjeta .articulos__imagen {
-  display: block;
-  height: 170px;
-  object-fit: cover;
-  object-position: center;
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.articulos__imagen[src*="reemplazados-ia.jpg"] {
+    object-position: center top;
+}
+
+.articulos__imagen[src*="belleza-tristeza.jpg"] {
+    object-position: center top;
 }
 
 .articulos__tarjeta .articulos__imagen-texto {
@@ -1197,4 +1206,18 @@ body.tema-oscuro {
   .lectura > img {
     max-height: 230px;
   }
+}
+
+/* Encuadre personalizado: reemplazados por IA */
+.articulos__imagen[src*="reemplazados-ia.jpg"],
+.lectura__imagen[src*="reemplazados-ia.jpg"],
+.lectura > img[src*="reemplazados-ia.jpg"] {
+    object-position: center top;
+}
+
+/* Encuadre personalizado: la belleza de la tristeza */
+.articulos__imagen[src*="belleza-tristeza.jpg"],
+.lectura__imagen[src*="belleza-tristeza.jpg"],
+.lectura > img[src*="belleza-tristeza.jpg"] {
+    object-position: center top;
 }

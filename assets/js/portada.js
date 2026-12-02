@@ -23,7 +23,10 @@ export async function iniciarPortada() {
             throw new Error("La fuente de artículos no contiene una lista válida");
         }
 
-        // El inicio muestra los cuatro artículos más recientes desde MySQL.
+        // El inicio muestra los cuatro artículos más recientes, sin depender
+        // del orden en que la API o el archivo JSON entregue los registros.
+        articulos.sort((a, b) => Number(b.id) - Number(a.id));
+
         const listaInicio = document.getElementById("lista-inicio");
         if (listaInicio) {
             listaInicio.replaceChildren();

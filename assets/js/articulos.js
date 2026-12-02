@@ -42,6 +42,10 @@ export async function iniciarArticulos() {
             throw new Error("Los datos no son validos");
         }
 
+        // El archivo completo se recorre cronológicamente: del más antiguo al más nuevo.
+        articulos.sort(function (a, b) {
+            return Number(a.id) - Number(b.id);
+        });
 
         function crearTarjeta(articulo) {
             const tarjeta = document.createElement("article");

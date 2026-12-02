@@ -1,26 +1,44 @@
 # Manual de usuario — NODO
 
-## Sitio público
+## 1. Sitio público
 
 1. Entra a la página principal de NODO.
-2. Usa el menú para visitar Inicio, Artículos, Temas, Sobre mí y Registro.
-3. En Artículos puedes consultar el catálogo y utilizar el buscador.
-4. En el apartado de propuestas puedes enviar un tema y una descripción para sugerir futuras publicaciones.
-5. Puedes guardar artículos en Favoritos y utilizar las opciones de interacción disponibles.
+2. Desde el menú puedes acceder a Inicio, Artículos, Temas, Sobre mí y otras secciones.
+3. En **Artículos** puedes consultar las publicaciones y utilizar el buscador para encontrar alguna en particular.
+4. Dentro de cada artículo puedes leer el contenido y utilizar las opciones de interacción disponibles.
+5. Puedes guardar publicaciones en **Favoritos** y consultarlas después desde tu perfil.
+6. En la sección de propuestas puedes enviar ideas para futuros artículos.
+7. Puedes cambiar el idioma del sitio y activar el modo claro u oscuro.
+8. Si quieres participar con una cuenta, puedes registrarte e iniciar sesión.
 
-## Panel de administración
+## 2. Registro e inicio de sesión
 
-1. Abre `pages/admin.html` desde el sitio instalado en un servidor con PHP y MySQL.
-2. Introduce el usuario y la contraseña de administrador.
-3. Para crear un artículo, completa categoría, título, autor, imagen, texto alternativo, ruta del artículo y descripción. Los campos en inglés son opcionales.
-4. Pulsa **Guardar artículo**. El nuevo registro se almacena en MySQL.
-5. En **Artículos registrados**, pulsa **Editar** para cargar un registro en el formulario y guardar los cambios.
-6. Pulsa **Eliminar** para borrar un artículo después de confirmar la acción.
-7. Usa **Cancelar** para abandonar una edición y **Cerrar sesión** para salir del panel.
+1. Entra a la sección de Registro.
+2. Completa los datos solicitados para crear una cuenta.
+3. Cuando tengas una cuenta, entra a **Iniciar sesión**.
+4. Escribe tu nombre de usuario y contraseña.
+5. Desde tu perfil puedes consultar las opciones disponibles para tu cuenta.
 
-## Consideraciones
+## 3. Panel de administración
 
-- Las rutas de imagen y artículo deben corresponder a archivos existentes dentro del proyecto.
-- La gestión administrativa requiere una sesión válida.
-- El sitio público puede consultar los artículos y enviar propuestas; solo el administrador autenticado puede crear, modificar o eliminar artículos.
-- Para ejecutar la versión completa se necesita un servidor PHP con PDO MySQL y una base de datos MySQL.
+Para entrar al panel necesitas una cuenta con permisos de administrador.
+
+1. Abre `pages/login.html` e inicia sesión con tus datos de administrador.
+2. Accede al panel de administración.
+3. En la pestaña **Artículos** puedes agregar nuevas publicaciones.
+4. Completa los campos solicitados: categoría, título, autor, imagen, texto alternativo, ruta del artículo y descripción. Los campos en inglés son opcionales.
+5. Pulsa **Guardar artículo** para registrar la publicación.
+6. En la lista de artículos registrados puedes editar o eliminar publicaciones.
+7. Al editar, puedes modificar los datos y guardar los cambios. También puedes cancelar la edición.
+8. En **Reacciones** puedes consultar las reacciones de los artículos.
+9. En **Usuarios** puedes consultar las cuentas registradas.
+10. En **Propuestas** puedes revisar las ideas enviadas por los usuarios.
+11. Cuando termines, pulsa **Cerrar sesión**.
+
+## 4. Consideraciones
+
+- El sitio completo necesita ejecutarse en un servidor compatible con PHP y MySQL.
+- Las imágenes y páginas de los artículos deben tener rutas correctas.
+- Algunas funciones, como el registro, inicio de sesión y administración, necesitan conexión con la base de datos.
+- Solo un administrador autenticado puede crear, editar o eliminar artículos.
+- Se necesita PHP con PDO MySQL para que funcionen las operaciones con la base de datos.

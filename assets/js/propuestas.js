@@ -76,6 +76,8 @@ export function iniciarPropuestas() {
     let estadoActual = 'cargando';
     let mensajeActual = '';
     let editandoId = null;
+    let adminAutenticado = false;
+    let csrfToken = '';
 
     const seccion = formulario.closest('.sugerencias');
     const encabezado = seccion?.querySelector('h2');
@@ -255,6 +257,7 @@ export function iniciarPropuestas() {
             const acciones = document.createElement('div');
             acciones.className = 'nodo-propuesta-acciones';
 
+            if (adminAutenticado) {
             const botonEditar = document.createElement('button');
             botonEditar.type = 'button';
             botonEditar.className = 'boton';
@@ -271,6 +274,9 @@ export function iniciarPropuestas() {
 
             acciones.append(botonEditar, botonEliminar);
             superior.append(titulo, acciones);
+            } else {
+                superior.append(titulo);
+            }
 
             const descripcion = document.createElement('p');
             descripcion.className = 'nodo-propuesta-descripcion';
@@ -335,6 +341,16 @@ export function iniciarPropuestas() {
         mostrarLista();
 
         try {
+            try {
+                const sesion = await fetch(new URL('../../api/auth.php', import.meta.url));
+                const datosSesion = await sesion.json();
+                adminAutenticado = Boolean(datosSesion.autenticado);
+                csrfToken = datosSesion.csrfToken || '';
+            } catch (errorSesion) {
+                adminAutenticado = false;
+                csrfToken = '';
+            }
+
             const respuesta = await fetch(API);
 
             if (!respuesta.ok) {
@@ -393,7 +409,8 @@ export function iniciarPropuestas() {
             const respuesta = await fetch(url, {
                 method: estabaEditando ? 'PUT' : 'POST',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    ...(csrfToken ? { 'X-CSRF-Token': csrfToken } : {})
                 },
                 body: JSON.stringify({ tema, descripcion })
             });
@@ -457,7 +474,7 @@ export function iniciarPropuestas() {
             try {
                 const respuesta = await fetch(
                     `${API.href}?id=${id}`,
-                    { method: 'DELETE' }
+                    { method: 'DELETE', headers: csrfToken ? { 'X-CSRF-Token': csrfToken } : {} }
                 );
 
                 if (!respuesta.ok) {

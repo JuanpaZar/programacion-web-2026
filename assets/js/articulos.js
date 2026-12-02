@@ -26,13 +26,17 @@ export async function iniciarArticulos() {
     }
 
     try {
-        const respuesta = await fetch("../assets/data/articulos.json");
+        let articulos;
 
-        if (!respuesta.ok) {
-            throw new Error("Error al cargar los artículos");
+        try {
+            const respuestaAPI = await fetch(new URL("../../api/articulos.php", import.meta.url));
+            if (!respuestaAPI.ok) throw new Error("API no disponible");
+            articulos = await respuestaAPI.json();
+        } catch (errorAPI) {
+            const respuesta = await fetch("../assets/data/articulos.json");
+            if (!respuesta.ok) throw new Error("No se pudieron cargar los artículos");
+            articulos = await respuesta.json();
         }
-
-        const articulos = await respuesta.json();
 
         if (!Array.isArray(articulos)) {
             throw new Error("Los datos no son validos");

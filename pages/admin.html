@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de gestión | NODO</title>
+    <link rel="icon" href="../assets/icons/nodo.jpg">
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        .admin-contenedor {
+            width: min(calc(100% - 32px), 1100px);
+            margin: 35px auto;
+        }
+
+        .admin-idioma #lista-menu {
+            display: flex;
+            justify-content: flex-end;
+            list-style: none;
+            padding: 0;
+            margin: 12px auto;
+            width: min(calc(100% - 32px), 1100px);
+        }
+
+        .admin-panel {
+            padding: 24px;
+            border: 1px solid var(--color-borde, #677582);
+            border-radius: 14px;
+            margin: 20px 0;
+        }
+
+        .admin-pestanas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 24px 0;
+        }
+
+        .admin-pestana {
+            padding: 11px 18px;
+            border: 1px solid var(--color-acento);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--color-texto);
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .admin-pestana[aria-selected="true"] {
+            background: var(--color-acento);
+            color: #26313D;
+            font-weight: bold;
+        }
+
+        .admin-form {
+            display: grid;
+            gap: 12px;
+        }
+
+        .admin-form label {
+            display: block;
+            font-weight: 600;
+        }
+
+        .admin-form input,
+        .admin-form textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin-top: 5px;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .admin-articulo {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--color-borde, #677582);
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .admin-acciones {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .admin-mensaje {
+            min-height: 1.5em;
+        }
+
+        .admin-tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .admin-tabla {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            text-align: left;
+        }
+
+        .admin-tabla th,
+        .admin-tabla td {
+            padding: 12px;
+            border-bottom: 1px solid var(--color-borde, #677582);
+            vertical-align: top;
+        }
+
+        .admin-tabla th {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .admin-vacio {
+            padding: 18px 0;
+        }
+
+        @media (max-width: 650px) {
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-panel {
+                padding: 16px;
+            }
+
+            .admin-pestana {
+                flex: 1 1 40%;
+            }
+        }
+
+        /* Campos del formulario de administración */
+        .admin-form label {
+            display: block;
+            min-width: 0;
+            font-weight: 600;
+        }
+
+        .admin-form input,
+        .admin-form textarea {
+            display: block !important;
+            width: 100%;
+            min-height: 40px;
+            margin-top: 8px;
+            padding: 10px;
+            background-color: #ECEFF4;
+            color: #2E3440;
+            border: 1px solid #88C0D0;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        .admin-form textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .admin-form input:focus,
+        .admin-form textarea:focus {
+            outline: 2px solid #88C0D0;
+            outline-offset: 2px;
+        }
+
+        .admin-form button {
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+
+<body class="layout">
+
+    <script>
+        try {
+            const temaGuardado = JSON.parse(localStorage.getItem("nodo_tema"));
+
+            if (temaGuardado === "claro") {
+                document.body.classList.add("tema-claro");
+            } else if (temaGuardado === "oscuro") {
+                document.body.classList.add("tema-oscuro");
+            }
+        } catch (error) {
+            console.error("No se pudo recuperar el tema", error);
+        }
+    </script>
+
+    <header class="encabezado">
+        <h1>
+            <a href="../index.html" style="color:inherit;text-decoration:none">
+                NODO
+            </a>
+        </h1>
+        <p>Panel de gestión</p>
+    </header>
+
+    <nav class="admin-idioma" aria-label="Idioma">
+        <ul id="lista-menu"></ul>
+    </nav>
+
+    <main class="admin-contenedor">
+
+        <p id="mensaje-acceso-admin" role="status" aria-live="polite">
+            Comprobando permisos...
+        </p>
+
+        <section id="seccion-admin" hidden>
+
+            <div class="admin-acciones">
+                <a class="boton" href="../index.html">Volver al sitio</a>
+                <button id="btn-cerrar-sesion" class="boton" type="button">
+                    Cerrar sesión
+                </button>
+            </div>
+
+            <nav class="admin-pestanas" role="tablist" aria-label="Secciones de gestión">
+
+                <button
+                    class="admin-pestana"
+                    id="tab-articulos"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="panel-articulos"
+                    data-admin-tab="articulos">
+                    Artículos
+                </button>
+
+                <button
+                    class="admin-pestana"
+                    id="tab-reacciones"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-reacciones"
+                    data-admin-tab="reacciones">
+                    Reacciones
+                </button>
+
+                <button
+                    class="admin-pestana"
+                    id="tab-usuarios"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-usuarios"
+                    data-admin-tab="usuarios">
+                    Usuarios
+                </button>
+
+                <button
+                    class="admin-pestana"
+                    id="tab-propuestas"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-propuestas"
+                    data-admin-tab="propuestas">
+                    Propuestas
+                </button>
+
+            </nav>
+
+            <!-- PESTAÑA: ARTÍCULOS -->
+            <section
+                class="admin-panel"
+                id="panel-articulos"
+                role="tabpanel"
+                aria-labelledby="tab-articulos"
+                data-admin-panel="articulos">
+
+                <h2>Gestión de artículos</h2>
+
+                <h3 id="titulo-formulario">Agregar artículo</h3>
+
+                <form id="form-articulo" class="admin-form">
+
+                    <div class="admin-grid">
+
+                        <label>
+                            Categoría
+                            <input name="categoria" required maxlength="80" placeholder="SOCIEDAD">
+                        </label>
+
+                        <label>
+                            Título
+                            <input name="titulo" required maxlength="200">
+                        </label>
+
+                        <label>
+                            Autor
+                            <input name="autor" required maxlength="120" value="Juan Pablo Zamora Romero">
+                        </label>
+
+                        <label>
+                            Ruta de imagen
+                            <input name="imagen" required maxlength="255" placeholder="../assets/img/imagen.jpg">
+                        </label>
+
+                        <label>
+                            Texto alternativo de imagen
+                            <input name="alt" required maxlength="255">
+                        </label>
+
+                        <label>
+                            Ruta del artículo
+                            <input name="enlace" required maxlength="255" placeholder="../articulos/mi-articulo.html">
+                        </label>
+
+                        <label>
+                            Título en inglés (opcional)
+                            <input name="titulo_en" maxlength="200">
+                        </label>
+
+                        <label>
+                            Categoría en inglés (opcional)
+                            <input name="categoria_en" maxlength="80">
+                        </label>
+
+                        <label>
+                            Texto alternativo en inglés (opcional)
+                            <input name="alt_en" maxlength="255">
+                        </label>
+
+                    </div>
+
+                    <label>
+                        Descripción
+                        <textarea name="descripcion" required minlength="10" maxlength="500" rows="3"></textarea>
+                    </label>
+
+                    <label>
+                        Descripción en inglés (opcional)
+                        <textarea name="descripcion_en" maxlength="500" rows="2"></textarea>
+                    </label>
+
+                    <div class="admin-acciones">
+                        <button class="boton" type="submit" id="btn-guardar-articulo">
+                            Guardar artículo
+                        </button>
+
+                        <button class="boton" type="button" id="btn-cancelar-edicion" hidden>
+                            Cancelar
+                        </button>
+                    </div>
+
+                    <p id="mensaje-articulo" class="admin-mensaje" role="status" aria-live="polite"></p>
+
+                </form>
+
+                <hr>
+
+                <h3>Artículos registrados</h3>
+                <p id="estado-articulos-admin" role="status" aria-live="polite">
+                    Cargando artículos...
+                </p>
+
+                <div id="lista-articulos-admin"></div>
+
+            </section>
+
+            <!-- PESTAÑA: REACCIONES -->
+            <section
+                class="admin-panel"
+                id="panel-reacciones"
+                role="tabpanel"
+                aria-labelledby="tab-reacciones"
+                data-admin-panel="reacciones"
+                hidden>
+
+                <h2>Reacciones por artículo</h2>
+                <p>Consulta cuántas reacciones ha recibido cada publicación.</p>
+                <div id="tabla-reacciones" class="admin-tabla-contenedor"></div>
+
+            </section>
+
+            <!-- PESTAÑA: USUARIOS -->
+            <section
+                class="admin-panel"
+                id="panel-usuarios"
+                role="tabpanel"
+                aria-labelledby="tab-usuarios"
+                data-admin-panel="usuarios"
+                hidden>
+
+                <h2>Usuarios registrados</h2>
+                <div id="tabla-usuarios" class="admin-tabla-contenedor"></div>
+
+            </section>
+
+            <!-- PESTAÑA: PROPUESTAS -->
+            <section
+                class="admin-panel"
+                id="panel-propuestas"
+                role="tabpanel"
+                aria-labelledby="tab-propuestas"
+                data-admin-panel="propuestas"
+                hidden>
+
+                <h2>Propuestas recibidas</h2>
+                <div id="tabla-propuestas" class="admin-tabla-contenedor"></div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p><strong>NODO</strong></p>
+        <small>Gestión de contenido.</small>
+    </footer>
+
+    <script type="module" src="../assets/js/admin.js"></script>
+
+</body>
+</html>

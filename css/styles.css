@@ -31,22 +31,22 @@
 :root {
   color-scheme: light dark;
 
-  --color-fondo: #FFFFFF;
-  --color-secundario: #3B4252;
-  --color-acento: #5B9EAF;
-  --color-texto: #2E3440;
-  --color-texto-inverso: #FFFFFF;
+--color-fondo: #FFFFFF;
+--color-secundario: #3B4252;
+--color-acento: #356F80;
+--color-texto: #2E3440;
+--color-texto-inverso: #FFFFFF;
 
-  --color-encabezado: #ECEFF4;
-  --color-menu: #F4F6F8;
-  --color-tarjeta: #FFFFFF;
-  --color-texto-tarjeta: #2E3440;
-  --color-borde-tarjeta: #D5DDE2;
+--color-encabezado: #ECEFF4;
+--color-menu: #F4F6F8;
+--color-tarjeta: #FFFFFF;
+--color-texto-tarjeta: #2E3440;
+--color-borde-tarjeta: #D5DDE2;
 
-  --color-boton: #5B9EAF;
-  --color-boton-hover: #3B7F91;
-  --color-texto-boton: #2E3440;
-  --color-texto-boton-hover: #FFFFFF;
+--color-boton: #356F80;
+--color-boton-hover: #315F6B;
+--color-texto-boton: #FFFFFF;
+--color-texto-boton-hover: #FFFFFF;
 
   --espaciado: 20px;
   --espaciado-s: calc(var(--espaciado) / 2);
@@ -58,22 +58,22 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-fondo: #2E3440;
-    --color-secundario: #3B4252;
-    --color-acento: #88C0D0;
-    --color-texto: #ECEFF4;
-    --color-texto-inverso: #ECEFF4;
+--color-fondo: #2E3440;
+--color-secundario: #3B4252;
+--color-acento: #88C0D0;
+--color-texto: #ECEFF4;
+--color-texto-inverso: #ECEFF4;
 
-    --color-encabezado: #3B4252;
-    --color-menu: #3B4252;
-    --color-tarjeta: #3B4252;
-    --color-texto-tarjeta: #ECEFF4;
-    --color-borde-tarjeta: #617787;
+--color-encabezado: #3B4252;
+--color-menu: #3B4252;
+--color-tarjeta: #3B4252;
+--color-texto-tarjeta: #ECEFF4;
+--color-borde-tarjeta: #617787;
 
-    --color-boton: #88C0D0;
-    --color-boton-hover: #A5D5E2;
-    --color-texto-boton: #2E3440;
-    --color-texto-boton-hover: #FFFFFF;
+--color-boton: #88C0D0;
+--color-boton-hover: #A5D5E2;
+--color-texto-boton: #2E3440;
+--color-texto-boton-hover: #2E3440;
   }
 }
 
@@ -1220,4 +1220,68 @@ body.tema-oscuro {
 .lectura__imagen[src*="belleza-tristeza.jpg"],
 .lectura > img[src*="belleza-tristeza.jpg"] {
     object-position: center top;
+
+
+
+
+/* Accesibilidad: indicador de foco para navegación con teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 3px;
+}
+
+
+
+
+/* Accesibilidad: áreas táctiles para dispositivos móviles */
+.boton,
+.boton-interactivo,
+.boton-favorito,
+.menu__lista .menu__enlace,
+.menu__lista .tema__boton {
+    min-height: 44px;
+}
+
+#form-registro input:not([type="radio"]):not([type="checkbox"]),
+#form-registro select {
+    min-height: 44px;
+}
+
+#form-registro input[type="radio"],
+#form-registro input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+#form-registro label {
+    cursor: pointer;
+}
+
+
+/* Estados visuales del formulario */
+#form-registro .invalido {
+    border: 2px solid #C0392B;
+    outline-offset: 2px;
+}
+
+#form-registro .error-campo {
+    display: block;
+    color: #C0392B;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+#form-registro button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+
 }

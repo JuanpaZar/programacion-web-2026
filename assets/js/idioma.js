@@ -59,38 +59,97 @@ function traducirArticulo() {
     });
 }
 
-function traducirInterfaz() {
 
+function traducirInterfaz() {
     const articuloReal = Boolean(obtenerTraduccionArticulo());
+
     const elementos = document.querySelectorAll(
         "title, h1, h2, h3, h4, p, a, button, label, legend, option, small, span"
     );
 
     elementos.forEach(function (elemento) {
         if (elemento.closest("#menu-idioma")) return;
-        const lectura = elemento.closest(".lectura");
-        if (articuloReal && lectura && elemento.parentElement === lectura &&
-            elemento.matches("h3, p:not(.destacado):not(.lectura__autor)")) return;
 
-        if (Array.from(elemento.children).some(function (hijo) {
-            return hijo.matches("a, button, p, h1, h2, h3, label, span");
-        })) return;
+        const lectura = elemento.closest(".lectura");
+
+        if (
+            articuloReal &&
+            lectura &&
+            elemento.parentElement === lectura &&
+            elemento.matches("h3, p:not(.destacado):not(.lectura__autor)")
+        ) {
+            return;
+        }
+
+        // IMPORTANTE:
+        // Las etiquetas que contienen inputs deben traducirse
+        // sin eliminar los campos del formulario.
+        if (
+            elemento.matches("label") &&
+            elemento.querySelector("input, textarea, select")
+        ) {
+            const nodoTexto = Array.from(elemento.childNodes).find(
+                function (nodo) {
+                    return (
+                        nodo.nodeType === Node.TEXT_NODE &&
+                        normalizar(nodo.textContent)
+                    );
+                }
+            );
+
+            if (!nodoTexto) return;
+
+            if (!originales.has(elemento)) {
+                const textoOriginal = normalizar(nodoTexto.textContent);
+
+                originales.set(elemento, {
+                    es: nodoTexto.textContent,
+                    en: interfaz[textoOriginal] || nodoTexto.textContent,
+                    nodoTexto: nodoTexto
+                });
+            }
+
+            const estadoLabel = originales.get(elemento);
+
+            estadoLabel.nodoTexto.textContent = idioma === "en"
+                ? "\n                            " + estadoLabel.en + "\n                            "
+                : estadoLabel.es;
+
+            return;
+        }
+
+        // Evita reemplazar elementos que contienen otros elementos.
+        if (
+            Array.from(elemento.children).some(function (hijo) {
+                return hijo.matches(
+                    "a, button, p, h1, h2, h3, label, span"
+                );
+            })
+        ) {
+            return;
+        }
 
         const texto = normalizar(elemento.textContent);
+
         if (!texto) return;
+
         const estado = originales.get(elemento);
 
         if (idioma === "en") {
             if (estado && texto === normalizar(estado.en)) return;
+
             const traduccion = interfaz[texto];
+
             if (traduccion && texto !== traduccion) {
                 originales.set(elemento, {
                     es: texto,
                     en: traduccion,
                     html: elemento.innerHTML
                 });
+
                 escribir(elemento, traduccion, elemento.innerHTML);
             }
+
         } else if (estado && texto === normalizar(estado.en)) {
             elemento.innerHTML = estado.html;
         }
@@ -107,23 +166,43 @@ function traducirInterfaz() {
 
     document.querySelectorAll("[placeholder]").forEach(function (elemento) {
         if (!elemento.hasAttribute("data-placeholder-original")) {
-            elemento.setAttribute("data-placeholder-original", elemento.placeholder);
+            elemento.setAttribute(
+                "data-placeholder-original",
+                elemento.placeholder
+            );
         }
+
         const original = elemento.getAttribute("data-placeholder-original");
-        const nuevo = idioma === "en" ? (placeholders[original] || original) : original;
-        if (elemento.placeholder !== nuevo) elemento.placeholder = nuevo;
+
+        const nuevo = idioma === "en"
+            ? (placeholders[original] || original)
+            : original;
+
+        if (elemento.placeholder !== nuevo) {
+            elemento.placeholder = nuevo;
+        }
     });
 
     document.documentElement.lang = idioma;
 
     const boton = document.getElementById("boton-idioma");
+
     if (boton) {
         const texto = idioma === "es" ? "🌐 ES / EN" : "🌐 EN / ES";
-        if (boton.textContent !== texto) boton.textContent = texto;
-        boton.setAttribute("aria-label", idioma === "es"
-            ? "Switch to English" : "Cambiar a español");
+
+        if (boton.textContent !== texto) {
+            boton.textContent = texto;
+        }
+
+        boton.setAttribute(
+            "aria-label",
+            idioma === "es"
+                ? "Switch to English"
+                : "Cambiar a español"
+        );
     }
 }
+
 
 function aplicar() {
 

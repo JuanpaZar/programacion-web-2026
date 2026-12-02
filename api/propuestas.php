@@ -28,6 +28,10 @@ if (!in_array($metodo, ['GET', 'POST', 'PUT', 'DELETE'], true)) {
     responder(['error' => 'Método no permitido.'], 405);
 }
 
+if (in_array($metodo, ['PUT', 'DELETE'], true)) {
+    requireAdmin();
+}
+
 $id = null;
 
 if (isset($_GET['id'])) {
